@@ -1,0 +1,1312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Security — Complete Exam Study Guide</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0b0e14;
+    --surface: #121620;
+    --surface2: #1a2030;
+    --border: #232b3a;
+    --text: #e8edf5;
+    --text-muted: #7a8ba0;
+    --blue: #4d9fff;
+    --blue-dim: #1a3a5c;
+    --teal: #34c49a;
+    --teal-dim: #0f3328;
+    --amber: #f0a842;
+    --amber-dim: #3a2810;
+    --purple: #9d86f5;
+    --purple-dim: #231e45;
+    --coral: #f06b50;
+    --coral-dim: #3a1810;
+    --red: #e84040;
+    --red-dim: #3a0f0f;
+    --green: #34c49a;
+    --mono: 'JetBrains Mono', monospace;
+    --display: 'Syne', sans-serif;
+    --serif: 'Instrument Serif', serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--display);
+    font-size: 15px;
+    line-height: 1.7;
+    min-height: 100vh;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    background: rgba(11,14,20,0.92);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+    z-index: 100;
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    gap: 0;
+    height: 54px;
+    overflow-x: auto;
+  }
+
+  nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: .06em;
+    text-transform: uppercase;
+    padding: 0 1rem;
+    height: 54px;
+    display: flex;
+    align-items: center;
+    white-space: nowrap;
+    border-bottom: 2px solid transparent;
+    transition: color .2s, border-color .2s;
+  }
+  nav a:hover { color: var(--text); border-color: var(--blue); }
+  nav .nav-title {
+    font-size: 13px; font-weight: 800; color: var(--text);
+    margin-right: 1.5rem; letter-spacing: .02em; white-space: nowrap;
+    font-family: var(--display);
+  }
+  nav .dot { color: var(--blue); }
+
+  /* ── HERO ── */
+  .hero {
+    padding: 120px 2rem 60px;
+    max-width: 900px;
+    margin: 0 auto;
+    text-align: center;
+  }
+  .hero-label {
+    display: inline-block;
+    font-size: 11px; font-weight: 700; letter-spacing: .12em;
+    text-transform: uppercase; color: var(--blue);
+    background: var(--blue-dim); border: 1px solid rgba(77,159,255,.25);
+    padding: 4px 14px; border-radius: 20px; margin-bottom: 1.5rem;
+  }
+  .hero h1 {
+    font-size: clamp(2.2rem, 6vw, 3.8rem);
+    font-weight: 800;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+  .hero h1 em { font-style: italic; font-family: var(--serif); color: var(--blue); }
+  .hero p { color: var(--text-muted); font-size: 16px; max-width: 560px; margin: 0 auto 2rem; }
+  .chapter-pills {
+    display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+  }
+  .pill {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 600; padding: 6px 16px;
+    border-radius: 20px; border: 1px solid; text-decoration: none;
+    transition: all .2s;
+  }
+  .pill:hover { transform: translateY(-2px); }
+  .pill-1 { color: var(--blue); border-color: var(--blue); background: var(--blue-dim); }
+  .pill-2 { color: var(--teal); border-color: var(--teal); background: var(--teal-dim); }
+  .pill-3 { color: var(--amber); border-color: var(--amber); background: var(--amber-dim); }
+  .pill-4 { color: var(--purple); border-color: var(--purple); background: var(--purple-dim); }
+  .pill-5 { color: var(--coral); border-color: var(--coral); background: var(--coral-dim); }
+
+  /* ── LAYOUT ── */
+  .wrapper { max-width: 960px; margin: 0 auto; padding: 0 2rem 4rem; }
+
+  /* ── CHAPTER HEADER ── */
+  .chapter-header {
+    padding: 3.5rem 0 2rem;
+    border-top: 1px solid var(--border);
+    margin-top: 2rem;
+    display: flex; align-items: flex-start; gap: 1.5rem;
+  }
+  .chapter-num {
+    font-size: 4rem; font-weight: 800; line-height: 1;
+    opacity: .12; letter-spacing: -.04em; flex-shrink: 0;
+  }
+  .chapter-meta { flex: 1; }
+  .chapter-tag {
+    display: inline-block; font-size: 10px; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 4px; margin-bottom: 8px;
+  }
+  .chapter-header h2 {
+    font-size: clamp(1.4rem, 4vw, 2rem);
+    font-weight: 800; line-height: 1.15;
+  }
+  .chapter-header p { color: var(--text-muted); font-size: 14px; margin-top: 6px; }
+
+  /* colors per chapter */
+  .ch1 .chapter-num, .ch1 .chapter-header h2 em { color: var(--blue); }
+  .ch1 .chapter-tag { background: var(--blue-dim); color: var(--blue); }
+  .ch2 .chapter-num, .ch2 .chapter-header h2 em { color: var(--teal); }
+  .ch2 .chapter-tag { background: var(--teal-dim); color: var(--teal); }
+  .ch3 .chapter-num, .ch3 .chapter-header h2 em { color: var(--amber); }
+  .ch3 .chapter-tag { background: var(--amber-dim); color: var(--amber); }
+  .ch4 .chapter-num, .ch4 .chapter-header h2 em { color: var(--purple); }
+  .ch4 .chapter-tag { background: var(--purple-dim); color: var(--purple); }
+  .ch5 .chapter-num, .ch5 .chapter-header h2 em { color: var(--coral); }
+  .ch5 .chapter-tag { background: var(--coral-dim); color: var(--coral); }
+
+  /* ── SECTION LABEL ── */
+  .sec-label {
+    display: inline-block; font-size: 10px; font-weight: 700;
+    letter-spacing: .1em; text-transform: uppercase;
+    padding: 3px 10px; border-radius: 4px;
+    margin-bottom: 14px; margin-top: 28px;
+  }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.1rem 1.4rem;
+    margin-bottom: 12px;
+  }
+  .card h3 { font-size: 14px; font-weight: 700; margin-bottom: 8px; }
+  .card h4 { font-size: 13px; font-weight: 600; color: var(--text-muted); margin: 10px 0 6px; }
+  .card p, .card li { font-size: 13.5px; color: #c0ccd8; line-height: 1.65; margin-bottom: 4px; }
+  .card-accent-blue { border-left: 3px solid var(--blue); }
+  .card-accent-teal { border-left: 3px solid var(--teal); }
+  .card-accent-amber { border-left: 3px solid var(--amber); }
+  .card-accent-purple { border-left: 3px solid var(--purple); }
+  .card-accent-coral { border-left: 3px solid var(--coral); }
+  .card-accent-red { border-left: 3px solid var(--red); }
+
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .grid3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 12px; }
+
+  @media (max-width: 640px) {
+    .grid2, .grid3 { grid-template-columns: 1fr; }
+  }
+
+  /* ── FORMULA ── */
+  .formula {
+    font-family: var(--mono);
+    background: #0d1117;
+    border: 1px solid #2a3545;
+    border-radius: 6px;
+    padding: 8px 14px;
+    font-size: 13px;
+    margin: 8px 0;
+    color: var(--teal);
+    overflow-x: auto;
+  }
+
+  /* ── TABLE ── */
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th {
+    background: var(--surface2); text-align: left;
+    padding: 8px 12px; font-weight: 600; font-size: 12px;
+    letter-spacing: .04em; border-bottom: 1px solid var(--border);
+    color: var(--text-muted);
+  }
+  td { padding: 8px 12px; border-bottom: 1px solid #1c2433; color: #bfcad6; }
+  tr:last-child td { border-bottom: none; }
+  tr:hover td { background: rgba(255,255,255,.02); }
+
+  /* ── TIP BOX ── */
+  .tip {
+    background: #0f1a28;
+    border: 1px solid #1e3a5a;
+    border-left: 3px solid var(--blue);
+    border-radius: 6px;
+    padding: 10px 14px;
+    font-size: 13px;
+    color: #90aecb;
+    margin-top: 10px;
+  }
+  .tip strong { color: var(--blue); }
+
+  /* ── STEP ── */
+  .step { display: flex; gap: 12px; align-items: flex-start; margin-bottom: 10px; }
+  .step-num {
+    min-width: 26px; height: 26px; border-radius: 50%;
+    font-size: 12px; font-weight: 700;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .step-blue { background: var(--blue); color: #000; }
+  .step-teal { background: var(--teal); color: #000; }
+  .step-amber { background: var(--amber); color: #000; }
+  .step-purple { background: var(--purple); color: #000; }
+  .step p, .step div { font-size: 13.5px; color: #c0ccd8; padding-top: 3px; }
+
+  /* ── LISTS ── */
+  ul.bullet { list-style: none; padding: 0; }
+  ul.bullet li::before { content: "→ "; color: var(--blue); font-weight: 700; }
+  ul.check { list-style: none; padding: 0; }
+  ul.check li::before { content: "✓ "; color: var(--teal); font-weight: 700; }
+  ul.warn { list-style: none; padding: 0; }
+  ul.warn li::before { content: "⚠ "; color: var(--amber); }
+
+  /* ── EXAMPLE BOX ── */
+  .example-box {
+    background: #090d13;
+    border: 1px solid #1c2a3a;
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: #8ab4d0;
+    margin: 10px 0;
+    overflow-x: auto;
+  }
+  .example-box code { display: block; line-height: 1.8; }
+
+  /* ── ESSENTIALS BOX ── */
+  .essentials {
+    background: linear-gradient(135deg, #0f1f10 0%, #0a1a1a 100%);
+    border: 1px solid var(--teal);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-top: 20px;
+  }
+  .essentials h3 {
+    font-size: 13px; font-weight: 700; letter-spacing: .08em;
+    text-transform: uppercase; color: var(--teal); margin-bottom: 14px;
+  }
+
+  /* ── BADGE ── */
+  .badge {
+    display: inline-block; font-size: 11px; font-weight: 600;
+    padding: 2px 9px; border-radius: 20px;
+  }
+  .badge-green { background: var(--teal-dim); color: var(--teal); }
+  .badge-red { background: var(--red-dim); color: var(--red); }
+  .badge-amber { background: var(--amber-dim); color: var(--amber); }
+
+  /* ── CIA BOXES ── */
+  .cia-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }
+  @media (max-width:640px) { .cia-grid { grid-template-columns: 1fr; } }
+  .cia-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.2rem;
+    text-align: center;
+  }
+  .cia-icon { font-size: 26px; margin-bottom: 8px; }
+  .cia-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 6px; }
+  .cia-card p { font-size: 12.5px; color: var(--text-muted); }
+
+  /* ── RISK MATRIX ── */
+  .risk-matrix td { text-align: center; font-size: 12px; font-weight: 600; border: 1px solid #1c2433; }
+  .risk-vlow { background: rgba(52,196,154,.15); color: var(--teal); }
+  .risk-low { background: rgba(52,196,154,.08); color: #68d4a8; }
+  .risk-mod { background: rgba(240,168,66,.15); color: var(--amber); }
+  .risk-high { background: rgba(240,107,80,.2); color: var(--coral); }
+  .risk-crit { background: rgba(232,64,64,.2); color: var(--red); font-weight: 700; }
+
+  /* ── DIVIDER ── */
+  hr.divider { border: none; border-top: 1px solid var(--border); margin: 28px 0; }
+
+  /* ── FOOTER ── */
+  footer {
+    text-align: center;
+    padding: 3rem 2rem;
+    color: var(--text-muted);
+    font-size: 12px;
+    border-top: 1px solid var(--border);
+    margin-top: 4rem;
+  }
+  footer span { color: var(--blue); }
+
+  /* ── SCROLL ANIMATIONS ── */
+  .fade-in {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity .5s ease, transform .5s ease;
+  }
+  .fade-in.visible { opacity: 1; transform: translateY(0); }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <span class="nav-title">CS<span class="dot">.</span>Review</span>
+  <a href="#ch1">Ch.1 Security</a>
+  <a href="#ch2">Ch.2 Classical Crypto</a>
+  <a href="#ch3">Ch.3 Symmetric</a>
+  <a href="#ch4">Ch.4 Asymmetric</a>
+  <a href="#ch5">Ch.5 Integrity</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero fade-in">
+  <div class="hero-label">Exam Study Guide · 5 Chapters</div>
+  <h1>Computer <em>Security</em><br>Complete Review</h1>
+  <p>All five chapters, structured for fast understanding and easy memorization.</p>
+  <div class="chapter-pills">
+    <a href="#ch1" class="pill pill-1">Ch.1 Introduction to Security</a>
+    <a href="#ch2" class="pill pill-2">Ch.2 Classical Cryptography</a>
+    <a href="#ch3" class="pill pill-3">Ch.3 Symmetric Cryptography</a>
+    <a href="#ch4" class="pill pill-4">Ch.4 Asymmetric Cryptography</a>
+    <a href="#ch5" class="pill pill-5">Ch.5 Data Integrity & Signatures</a>
+  </div>
+</div>
+
+<div class="wrapper">
+
+<!-- ════════════════════════════════════════ -->
+<!--  CHAPTER 1                              -->
+<!-- ════════════════════════════════════════ -->
+<section id="ch1" class="ch1">
+  <div class="chapter-header fade-in">
+    <div class="chapter-num">01</div>
+    <div class="chapter-meta">
+      <div class="chapter-tag">Chapter 1</div>
+      <h2>Introduction to <em>Security</em></h2>
+      <p>Safety vs Security · Threats · CIA Triad · Attacks · Defense</p>
+    </div>
+  </div>
+
+  <div class="sec-label" style="background:#1a3a5c;color:var(--blue)">1 · Safety vs. Security</div>
+  <div class="grid2 fade-in">
+    <div class="card card-accent-blue">
+      <h3>Computer Security</h3>
+      <p>Protecting systems, networks and data from <strong>intentional threats</strong>: attacks, unauthorized access, data theft. Focus: adversarial scenarios.</p>
+    </div>
+    <div class="card card-accent-blue">
+      <h3>Dependability / Safety (Sûreté)</h3>
+      <ul class="bullet">
+        <li><strong>Fault tolerance</strong> — operate despite internal failures</li>
+        <li><strong>Availability</strong> — service continuity</li>
+        <li><strong>Functional safety</strong> — prevent catastrophic failure consequences</li>
+      </ul>
+      <div class="tip"><strong>Tip:</strong> Security = protection against <em>people</em>. Safety = protection against <em>failures</em>.</div>
+    </div>
+  </div>
+
+  <div class="sec-label" style="background:#1a3a5c;color:var(--blue)">2 · Four Key Concepts</div>
+  <div class="fade-in">
+    <div class="card card-accent-teal">
+      <h3 style="color:var(--teal)">Vulnerability</h3>
+      <p>A <strong>weakness</strong> in a system, software or process that can be exploited. Causes: programming/design flaws, outdated software, misconfigurations, poor access management.</p>
+    </div>
+    <div class="card card-accent-teal">
+      <h3 style="color:var(--teal)">Threat</h3>
+      <p>A <strong>potential danger</strong> that can exploit a vulnerability. Represents intent + capability of an actor.</p>
+      <table style="margin-top:8px">
+        <tr><th>Type</th><th>Examples</th></tr>
+        <tr><td>Internal</td><td>Malicious employees, human error, negligence</td></tr>
+        <tr><td>External</td><td>Hackers, cybercriminals, competitors, nation states</td></tr>
+        <tr><td>Natural</td><td>Fires, floods, earthquakes</td></tr>
+        <tr><td>Accidental</td><td>Hardware failures, operational mistakes</td></tr>
+      </table>
+    </div>
+    <div class="card card-accent-amber">
+      <h3 style="color:var(--amber)">Countermeasure (Safeguard)</h3>
+      <table>
+        <tr><th>Type</th><th>Purpose</th><th>Examples</th></tr>
+        <tr><td><strong>Preventive</strong></td><td>Stop exploitation</td><td>Firewall, antivirus, encryption, strong auth</td></tr>
+        <tr><td><strong>Detective</strong></td><td>Detect intrusions</td><td>IDS, system logs, monitoring</td></tr>
+        <tr><td><strong>Corrective</strong></td><td>Repair after attack</td><td>Restore from backup, remove malware, patches</td></tr>
+        <tr><td><strong>Deterrent</strong></td><td>Discourage attackers</td><td>Security policies, sanctions enforcement</td></tr>
+      </table>
+    </div>
+    <div class="card card-accent-amber">
+      <h3 style="color:var(--amber)">Risk</h3>
+      <div class="formula">Risk = Probability of threat × Impact severity</div>
+      <table class="risk-matrix" style="margin-top:10px">
+        <tr><th></th><th>Low Prob.</th><th>Avg. Prob.</th><th>High Prob.</th></tr>
+        <tr><td><strong>Low Impact</strong></td><td class="risk-vlow">Very Low</td><td class="risk-low">Low</td><td class="risk-mod">Moderate</td></tr>
+        <tr><td><strong>Medium Impact</strong></td><td class="risk-mod">Moderate</td><td class="risk-mod">Moderate</td><td class="risk-high">High</td></tr>
+        <tr><td><strong>High Impact</strong></td><td class="risk-mod">Moderate</td><td class="risk-high">High</td><td class="risk-crit">Critical</td></tr>
+      </table>
+      <p style="font-size:12.5px;color:var(--text-muted);margin-top:8px">Risk management strategies: <strong>Reduce · Transfer · Accept · Avoid</strong></p>
+    </div>
+  </div>
+
+  <div class="sec-label" style="background:#1a3a5c;color:var(--blue)">3 · CIA Triad + Authentication + Non-Repudiation</div>
+  <div class="cia-grid fade-in">
+    <div class="cia-card" style="border-top:3px solid var(--blue)">
+      <div class="cia-icon">🔒</div>
+      <h3>Confidentiality</h3>
+      <p>Only authorized entities access data.</p>
+      <p style="color:var(--blue);font-size:12px;margin-top:6px">Encryption (AES, RSA)</p>
+    </div>
+    <div class="cia-card" style="border-top:3px solid var(--teal)">
+      <div class="cia-icon">🛡</div>
+      <h3>Integrity</h3>
+      <p>Data not altered without authorization.</p>
+      <p style="color:var(--teal);font-size:12px;margin-top:6px">Digital signatures, Hash (SHA-256)</p>
+    </div>
+    <div class="cia-card" style="border-top:3px solid var(--amber)">
+      <div class="cia-icon">⚡</div>
+      <h3>Availability</h3>
+      <p>Systems accessible when needed.</p>
+      <p style="color:var(--amber);font-size:12px;margin-top:6px">Redundancy, Failover, DDoS mitigation</p>
+    </div>
+    <div class="cia-card" style="border-top:3px solid var(--purple)">
+      <div class="cia-icon">🪪</div>
+      <h3>Authentication</h3>
+      <p>Verify the identity of users/systems.</p>
+      <p style="color:var(--purple);font-size:12px;margin-top:6px">Passwords, MFA, Digital Certificates</p>
+    </div>
+    <div class="cia-card" style="border-top:3px solid var(--coral); grid-column: span 2">
+      <div class="cia-icon">📝</div>
+      <h3>Non-Repudiation</h3>
+      <p>Undeniable proof that a specific entity performed a specific action — they cannot later deny it.</p>
+      <p style="color:var(--coral);font-size:12px;margin-top:6px">Digital Signatures + Trusted Third Party (TTP) + Timestamping</p>
+    </div>
+  </div>
+
+  <div class="sec-label" style="background:#1a3a5c;color:var(--blue)">4 · Attack Cycle & Types</div>
+  <div class="card fade-in">
+    <h3>The 5-Stage Attack Cycle (R-I-P-E-C)</h3>
+    <table>
+      <tr><th>Stage</th><th>What happens</th><th>Example</th></tr>
+      <tr><td>1. <strong>Reconnaissance</strong></td><td>Gather info about target</td><td>Port scanning, vulnerability research</td></tr>
+      <tr><td>2. <strong>Intrusion / Initial Access</strong></td><td>Exploit vulnerability to get in</td><td>Phishing, exploit unpatched service</td></tr>
+      <tr><td>3. <strong>Privilege Escalation</strong></td><td>Install malware, escalate privileges</td><td>Gain admin rights, establish persistence</td></tr>
+      <tr><td>4. <strong>Exfiltration & Impact</strong></td><td>Steal data, sabotage, ransom</td><td>Copy database, encrypt files</td></tr>
+      <tr><td>5. <strong>Covering Tracks</strong></td><td>Hide malicious activity</td><td>Delete logs, create hidden backdoor</td></tr>
+    </table>
+  </div>
+
+  <div class="card fade-in" style="margin-top:0">
+    <h3>Malware Types</h3>
+    <table>
+      <tr><th>Name</th><th>How it works</th><th>Key distinction</th></tr>
+      <tr><td><strong>Virus</strong></td><td>Infects files; spreads on execution</td><td>Needs a host + human action</td></tr>
+      <tr><td><strong>Worm</strong></td><td>Self-replicates across networks</td><td>No host, no human action</td></tr>
+      <tr><td><strong>Trojan</strong></td><td>Disguised as legit software</td><td>Hidden harmful actions</td></tr>
+      <tr><td><strong>Spyware</strong></td><td>Covert data collection</td><td>Without user consent</td></tr>
+    </table>
+  </div>
+
+  <div class="card fade-in">
+    <h3>Defense Tools</h3>
+    <table>
+      <tr><th>Tool</th><th>What it does</th></tr>
+      <tr><td><strong>Antivirus</strong></td><td>Signature + heuristic detection/removal of malware</td></tr>
+      <tr><td><strong>Firewall</strong></td><td>Controls traffic between trusted/untrusted networks</td></tr>
+      <tr><td><strong>VPN</strong></td><td>Encrypted tunnel over public network; masks IP</td></tr>
+      <tr><td><strong>IDS</strong></td><td>Detects suspicious activity → alerts only (passive)</td></tr>
+      <tr><td><strong>IPS</strong></td><td>Detects + automatically blocks malicious activity (active)</td></tr>
+      <tr><td><strong>EDR</strong></td><td>Endpoint monitoring, activity recording, incident investigation</td></tr>
+      <tr><td><strong>SIEM</strong></td><td>Centralizes logs from all sources for holistic threat detection</td></tr>
+      <tr><td><strong>MFA</strong></td><td>2+ verification factors; protects against stolen credentials</td></tr>
+    </table>
+    <div class="tip"><strong>IDS vs IPS:</strong> IDS detects and alerts (passive). IPS detects and blocks (active). IPS = IDS + automatic action.</div>
+  </div>
+
+  <div class="essentials fade-in">
+    <h3>⚡ Essentials — Chapter 1</h3>
+    <ul class="check">
+      <li>Security (vs. adversaries) ≠ Safety/Dependability (vs. failures)</li>
+      <li>4 key concepts chain: Vulnerability → Threat exploits it → Risk = prob × impact → Countermeasure reduces it</li>
+      <li>4 threat types: internal, external, natural, accidental</li>
+      <li>4 countermeasure types: preventive, detective, corrective, deterrent</li>
+      <li>CIA triad = Confidentiality + Integrity + Availability + Authentication + Non-repudiation</li>
+      <li>Non-repudiation requires digital signatures + Trusted Third Party (TTP)</li>
+      <li>Virus needs a host; Worm is standalone and spreads automatically</li>
+      <li>Attack cycle: 5 stages → R-I-P-E-C</li>
+      <li>IDS = detect + alert (passive). IPS = detect + block (active)</li>
+      <li>Best defense = Training + Patching + Security culture (not purely technical!)</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ -->
+<!--  CHAPTER 2                              -->
+<!-- ════════════════════════════════════════ -->
+<section id="ch2" class="ch2">
+  <div class="chapter-header fade-in">
+    <div class="chapter-num">02</div>
+    <div class="chapter-meta">
+      <div class="chapter-tag">Chapter 2</div>
+      <h2>Introduction to <em>Cryptography</em></h2>
+      <p>Classical ciphers · Substitution · Transposition · Attacks</p>
+    </div>
+  </div>
+
+  <div class="sec-label" style="background:var(--teal-dim);color:var(--teal)">1 · Core Definitions</div>
+  <div class="grid2 fade-in">
+    <div class="card card-accent-teal">
+      <h3>Cryptology umbrella</h3>
+      <ul class="bullet">
+        <li><strong>Cryptography</strong> — concealing info from outsiders</li>
+        <li><strong>Cryptanalysis</strong> — breaking encryption without the key</li>
+      </ul>
+      <div class="tip"><strong>Decryption</strong> (legit, with key) ≠ <strong>Cryptanalysis</strong> (breaking, no key). Classic exam trap!</div>
+    </div>
+    <div class="card card-accent-teal">
+      <h3>Key Terms</h3>
+      <ul class="bullet">
+        <li><strong>Plaintext (PT)</strong> — original readable message</li>
+        <li><strong>Ciphertext (CT)</strong> — encrypted unreadable form</li>
+        <li><strong>Cipher</strong> — algorithm transforming PT ↔ CT</li>
+        <li><strong>Key</strong> — secret parameter used by the cipher</li>
+        <li><strong>Key space</strong> — the set of ALL valid keys</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-label" style="background:var(--teal-dim);color:var(--teal)">2 · Substitution Ciphers</div>
+  <div class="fade-in">
+    <div class="card card-accent-teal">
+      <h3 style="color:var(--teal)">Caesar Cipher (Monoalphabetic)</h3>
+      <p>Shift each letter by k positions.</p>
+      <div class="formula">Encrypt: Eₖ(x) = (x + k) mod 26</div>
+      <div class="formula">Decrypt: Dₖ(y) = (y − k) mod 26</div>
+      <table style="margin-top:8px">
+        <tr><th>Variable</th><th>Meaning</th></tr>
+        <tr><td>x</td><td>plaintext letter as number (A=0 … Z=25)</td></tr>
+        <tr><td>y</td><td>ciphertext letter as number</td></tr>
+        <tr><td>k</td><td>shift key (0–25); key space = 26</td></tr>
+      </table>
+      <div class="tip">Example: Encrypt CHLEF with k=3 → C(2)+3=5=F, H(7)+3=K, L(11)+3=O, E(4)+3=H, F(5)+3=I → <strong>FKOHI</strong></div>
+    </div>
+
+    <div class="card card-accent-teal">
+      <h3 style="color:var(--teal)">Affine Cipher (Monoalphabetic)</h3>
+      <div class="formula">Encrypt: eₖ(x) = (a·x + b) mod 26</div>
+      <div class="formula">Decrypt: dₖ(y) = a⁻¹·(y − b) mod 26</div>
+      <table style="margin-top:8px">
+        <tr><th>Variable</th><th>Meaning</th></tr>
+        <tr><td>a</td><td>multiplicative key — must have gcd(a, 26) = 1 → 12 valid values</td></tr>
+        <tr><td>b</td><td>additive key — any value in Z₂₆ (0–25) → 26 values</td></tr>
+        <tr><td>a⁻¹</td><td>modular inverse of a mod 26</td></tr>
+      </table>
+      <div class="formula">Key space = 12 × 26 = 312</div>
+      <div class="tip">Why gcd(a,26)=1? So a⁻¹ exists (cipher must be reversible). Valid a values: 1,3,5,7,9,11,15,17,19,21,23,25.</div>
+    </div>
+
+    <div class="card card-accent-teal">
+      <h3 style="color:var(--teal)">Vigenère Cipher (Polyalphabetic)</h3>
+      <div class="formula">ECL(xₙ) = (xₙ + CL[n mod len(key)]) mod 26</div>
+      <p>Keyword repeated to match plaintext length. Each character shifted by corresponding keyword letter.</p>
+      <div class="tip">Example — key CLEF (C=2, L=11, E=4, F=5): encrypt "texte secret" → V P B Y G D I H T P X</div>
+    </div>
+
+    <div class="card card-accent-teal">
+      <h3 style="color:var(--teal)">Playfair Cipher (Polygram / Digrams)</h3>
+      <p>Encrypts <em>pairs</em> of letters using a 5×5 matrix built from a keyword (I and J share one cell).</p>
+      <ul class="bullet">
+        <li>Repeated letter in pair → insert X filler (e.g. "balloon" → ba lx lo on)</li>
+        <li>Same row → replace each with letter to its right (wrap)</li>
+        <li>Same column → replace each with letter below (wrap)</li>
+        <li>Otherwise → each letter goes to its row, in the other's column (rectangle)</li>
+      </ul>
+      <div class="tip">Rule of 3: same row → right, same column → down, otherwise → rectangle corners.</div>
+    </div>
+  </div>
+
+  <div class="sec-label" style="background:var(--teal-dim);color:var(--teal)">3 · Transposition Ciphers</div>
+  <div class="grid2 fade-in">
+    <div class="card card-accent-purple">
+      <h3>Scytale (Ancient Sparta)</h3>
+      <p>Parchment strip wrapped around a rod. Rod diameter = key. Only same-diameter rod can decrypt.</p>
+      <p style="color:var(--text-muted);font-size:12.5px">Letters NOT replaced — only their positions change.</p>
+    </div>
+    <div class="card card-accent-purple">
+      <h3>Column Transposition</h3>
+      <p>Write PT in rows under a numbered key. Read columns in key-order to produce CT.</p>
+      <p style="color:var(--text-muted);font-size:12.5px">Key 4523617 → read column 4 first, then 5, then 2…</p>
+    </div>
+  </div>
+
+  <div class="sec-label" style="background:var(--teal-dim);color:var(--teal)">4 · Cryptanalysis & Attacks</div>
+  <div class="card fade-in">
+    <h3>4 Attack Types</h3>
+    <table>
+      <tr><th>Attack</th><th>Attacker has</th></tr>
+      <tr><td><strong>Ciphertext only</strong></td><td>CT of possibly many messages</td></tr>
+      <tr><td><strong>Known plaintext</strong></td><td>PT + CT pairs of several messages</td></tr>
+      <tr><td><strong>Chosen plaintext</strong></td><td>Can pick PT and get its CT</td></tr>
+      <tr><td><strong>Chosen ciphertext</strong></td><td>Access to decryption box, wants to find key</td></tr>
+      <tr><td><strong>Human factor</strong></td><td>Rubber hose, bribery, social engineering, weak passwords</td></tr>
+    </table>
+  </div>
+
+  <div class="grid2 fade-in">
+    <div class="card card-accent-coral">
+      <h3>Brute-Force Attack</h3>
+      <p>Try every key kᵢ ∈ K. Check if dₖᵢ(y) = x. On average: try half the key space before success.</p>
+      <div class="formula">Substitution key space = 26! ≈ 2⁸⁸</div>
+    </div>
+    <div class="card card-accent-coral">
+      <h3>Frequency Analysis</h3>
+      <p>Most frequent CT letter likely = E (12.7%). Use digrams (TH, HE) and trigrams (THE, AND).</p>
+      <div class="tip">Good ciphers must hide statistical properties. Large key space alone is NOT sufficient!</div>
+    </div>
+  </div>
+
+  <div class="card fade-in">
+    <h3>Cipher Comparison Table</h3>
+    <table>
+      <tr><th>Cipher</th><th>Type</th><th>Key</th><th>Key Space</th><th>Vulnerability</th></tr>
+      <tr><td>Caesar</td><td>Mono substitution</td><td>shift k (0–25)</td><td>26</td><td>Brute force, frequency analysis</td></tr>
+      <tr><td>Affine</td><td>Mono substitution</td><td>(a,b), gcd(a,26)=1</td><td>312</td><td>Brute force, frequency analysis</td></tr>
+      <tr><td>Vigenère</td><td>Poly substitution</td><td>keyword</td><td>26ⁿ</td><td>Key length detection, positional freq analysis</td></tr>
+      <tr><td>Playfair</td><td>Poly substitution (digrams)</td><td>keyword (5×5)</td><td>large</td><td>Digram frequency analysis</td></tr>
+      <tr><td>Scytale</td><td>Transposition</td><td>rod diameter</td><td>small</td><td>Brute force</td></tr>
+      <tr><td>Column transposition</td><td>Transposition</td><td>column order</td><td>n!</td><td>Pattern analysis</td></tr>
+    </table>
+  </div>
+
+  <div class="essentials fade-in">
+    <h3>⚡ Essentials — Chapter 2</h3>
+    <ul class="check">
+      <li>Cryptanalysis ≠ Decryption (no key vs. with key)</li>
+      <li>Affine: key restriction gcd(a, 26) = 1 → 12 valid values for a</li>
+      <li>Affine key space = 12 × 26 = 312</li>
+      <li>Substitution full key space = 26! ≈ 2⁸⁸</li>
+      <li>Vigenère is polyalphabetic — key repeats, creates detectable cycles</li>
+      <li>Playfair encrypts digrams (pairs); I and J share a cell</li>
+      <li>Transposition rearranges; substitution replaces</li>
+      <li>Brute-force: on average try half the key space</li>
+      <li>E is most common English letter (12.7%)</li>
+      <li>Good cipher: large key space + hides statistical patterns</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ -->
+<!--  CHAPTER 3                              -->
+<!-- ════════════════════════════════════════ -->
+<section id="ch3" class="ch3">
+  <div class="chapter-header fade-in">
+    <div class="chapter-num">03</div>
+    <div class="chapter-meta">
+      <div class="chapter-tag">Chapter 3</div>
+      <h2>Symmetric <em>Cryptography</em></h2>
+      <p>DES · AES · Feistel · OTP · Diffie-Hellman · Modern Principles</p>
+    </div>
+  </div>
+
+  <div class="sec-label" style="background:var(--amber-dim);color:var(--amber)">1 · Modern Principles</div>
+  <div class="grid2 fade-in">
+    <div class="card card-accent-amber">
+      <h3>Kerckhoffs's Principle (1883)</h3>
+      <p>A cryptosystem must remain secure even if <strong>everything is public except the key</strong>. Security through obscurity is unacceptable.</p>
+      <div class="tip">Shannon: "The enemy knows the system." Only the key must remain secret.</div>
+    </div>
+    <div class="card card-accent-amber">
+      <h3>Shannon's Two Properties</h3>
+      <p><strong>Diffusion:</strong> 1 plaintext bit change → ~50% CT bits change. Hides statistical structure. Achieved by → P-boxes (permutations).</p>
+      <p><strong>Confusion:</strong> Each CT bit depends on many key parts — non-linear. Hides key-CT relationship. Achieved by → S-boxes (substitutions).</p>
+    </div>
+  </div>
+
+  <div class="sec-label" style="background:var(--amber-dim);color:var(--amber)">2 · OTP & Perfect Security</div>
+  <div class="card card-accent-amber fade-in">
+    <h3 style="color:var(--amber)">One-Time Pad — only theoretically unbreakable cipher</h3>
+    <div class="formula">Encrypt: Ciphertext = Plaintext ⊕ Key</div>
+    <div class="formula">Decrypt: Plaintext = Ciphertext ⊕ Key</div>
+    <h4>Three strict rules (ALL must be respected):</h4>
+    <ul class="bullet">
+      <li>Key used <strong>only once</strong></li>
+      <li>Key length <strong>≥ plaintext length</strong></li>
+      <li>Key bits must be <strong>truly random</strong> (not pseudo-random)</li>
+    </ul>
+    <div class="formula">Perfect security: ∀ x∈M, ∀ y∈C : P(x|y) = P(x)</div>
+    <p>CT reveals <strong>zero information</strong> about PT. Even infinite computing power cannot break it.</p>
+    <div class="tip">Why impractical? Key must be as long as message, truly random, never reused, and securely distributed.</div>
+  </div>
+
+  <div class="sec-label" style="background:var(--amber-dim);color:var(--amber)">3 · Feistel Network</div>
+  <div class="card card-accent-coral fade-in">
+    <h3>How it works</h3>
+    <p>Block split into L₀ (left) and R₀ (right). Over n rounds:</p>
+    <div class="formula">Lᵢ = Rᵢ₋₁</div>
+    <div class="formula">Rᵢ = Lᵢ₋₁ ⊕ F(Rᵢ₋₁, Kᵢ)</div>
+    <h4>Decryption (same structure, reversed key order):</h4>
+    <div class="formula">Rᵢ₋₁ = Lᵢ</div>
+    <div class="formula">Lᵢ₋₁ = Rᵢ ⊕ F(Lᵢ, Kᵢ)</div>
+    <div class="tip">Key insight: encryption and decryption use the SAME circuit — only subkeys reversed. 3 rounds → pseudorandom permutation. 4 rounds → strong pseudorandom permutation (Luby-Rackoff theorem).</div>
+  </div>
+
+  <div class="sec-label" style="background:var(--amber-dim);color:var(--amber)">4 · DES — Data Encryption Standard</div>
+  <div class="fade-in">
+    <div class="card card-accent-red">
+      <h3>DES Parameters</h3>
+      <table>
+        <tr><th>Parameter</th><th>Value</th></tr>
+        <tr><td>Block size</td><td>64 bits</td></tr>
+        <tr><td>Key size (represented)</td><td>64 bits</td></tr>
+        <tr><td>Effective key size</td><td><strong>56 bits</strong> (8 bits are parity)</td></tr>
+        <tr><td>Number of rounds</td><td>16 Feistel rounds</td></tr>
+        <tr><td>Subkey size per round</td><td>48 bits</td></tr>
+        <tr><td>Structure</td><td>Feistel network</td></tr>
+      </table>
+    </div>
+
+    <div class="card card-accent-red">
+      <h3>DES Round Function (F-Function) — 4 sub-steps</h3>
+      <div class="step"><div class="step-num step-red" style="background:var(--red);color:#fff">1</div><div><p><strong>Expansion (E-box):</strong> 32-bit Rᵢ → 48 bits. Some bits duplicated. Allows each S-box to depend on adjacent bits.</p></div></div>
+      <div class="step"><div class="step-num step-red" style="background:var(--red);color:#fff">2</div><div><p><strong>Key Mixing (XOR):</strong> E(Rᵢ) [48 bits] ⊕ Kᵢ [48 bits] → 48 bits. Introduces confusion.</p></div></div>
+      <div class="step"><div class="step-num step-red" style="background:var(--red);color:#fff">3</div><div><p><strong>S-boxes:</strong> 48 bits → eight 6-bit blocks → each S-box: 6 bits in, 4 bits out. Row = bits b1b6, Column = b2b3b4b5. Output: 32 bits total.</p></div></div>
+      <div class="step"><div class="step-num step-red" style="background:var(--red);color:#fff">4</div><div><p><strong>P-box permutation:</strong> 32 bits permuted to diffuse influence before next round.</p></div></div>
+    </div>
+
+    <div class="card card-accent-red">
+      <h3>DES Key Schedule</h3>
+      <div class="step"><div class="step-num step-amber">1</div><div><p><strong>PC-1:</strong> 64-bit key → 56 bits (remove parity bits at positions 8,16,24,32,40,48,56,64)</p></div></div>
+      <div class="step"><div class="step-num step-amber">2</div><div><p><strong>Split:</strong> 56-bit key → C₀ (28 bits, left) + D₀ (28 bits, right)</p></div></div>
+      <div class="step"><div class="step-num step-amber">3</div><div><p><strong>Left circular shift per round:</strong> Shift by <strong>1 bit</strong> in rounds 1, 2, 9, 16. Shift by <strong>2 bits</strong> in all other rounds.</p></div></div>
+      <div class="step"><div class="step-num step-amber">4</div><div><p><strong>PC-2:</strong> Cᵢ ∥ Dᵢ (56 bits) → Kᵢ (48 bits) via PC-2 compression permutation</p></div></div>
+    </div>
+
+    <div class="card card-accent-red">
+      <h3>DES Key Types (Exam favorite!)</h3>
+      <table>
+        <tr><th>Type</th><th>Property</th><th>Count</th></tr>
+        <tr><td><strong>Weak keys</strong></td><td>Eₖ(Eₖ(x)) = x — all 16 round keys identical</td><td>4</td></tr>
+        <tr><td><strong>Semi-weak keys</strong></td><td>Eₖ₁(Eₖ₂(x)) = x — encrypting with K₁ = decrypting with K₂</td><td>6 pairs (12 keys)</td></tr>
+        <tr><td><strong>Complementary property</strong></td><td>E(PT,K)=CT ⟹ E(PT',K')=CT' — halves brute-force</td><td>All keys</td></tr>
+      </table>
+    </div>
+
+    <div class="card card-accent-red">
+      <h3>3DES</h3>
+      <div class="formula">C = Eₖ₃(Dₖ₂(Eₖ₁(P)))</div>
+      <ul class="bullet">
+        <li>2-key 3DES: 112-bit effective security (not 168 — meet-in-the-middle)</li>
+        <li>3-key 3DES: ~168-bit theoretical strength</li>
+        <li>NIST deprecated 3DES in <strong>2023</strong></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="sec-label" style="background:var(--amber-dim);color:var(--amber)">5 · AES — Advanced Encryption Standard</div>
+  <div class="fade-in">
+    <div class="card card-accent-teal">
+      <h3>AES Parameters</h3>
+      <table>
+        <tr><th>Parameter</th><th>Value</th></tr>
+        <tr><td>Block size</td><td>128 bits</td></tr>
+        <tr><td>Key sizes</td><td>128, 192, or 256 bits</td></tr>
+        <tr><td>Rounds</td><td>10 (AES-128) / 12 (AES-192) / 14 (AES-256)</td></tr>
+        <tr><td>Structure</td><td><strong>NOT Feistel</strong> — Substitution-Permutation Network</td></tr>
+        <tr><td>State</td><td>4×4 matrix of bytes (16 bytes = 128 bits)</td></tr>
+        <tr><td>Designed by</td><td>Daemen & Rijmen (Rijndael), adopted 2001</td></tr>
+      </table>
+    </div>
+
+    <div class="card card-accent-teal">
+      <h3>The 4 AES Round Operations</h3>
+      <table>
+        <tr><th>Operation</th><th>What it does</th><th>Purpose</th></tr>
+        <tr><td><strong>SubBytes</strong></td><td>Each byte replaced via 16×16 AES S-box. Input 0xLC → row L, col C.</td><td>Confusion (non-linear)</td></tr>
+        <tr><td><strong>ShiftRows</strong></td><td>Row 0: no shift. Row 1: left 1. Row 2: left 2. Row 3: left 3.</td><td>Diffusion (byte-level)</td></tr>
+        <tr><td><strong>MixColumns</strong></td><td>Matrix multiplication over GF(2⁸). <strong>Omitted in final round!</strong></td><td>Diffusion (column-level)</td></tr>
+        <tr><td><strong>AddRoundKey</strong></td><td>Yᵢ,ⱼ = Sᵢ,ⱼ ⊕ Kᵢ,ⱼ — XOR with round key byte by byte.</td><td>Key injection</td></tr>
+      </table>
+      <div class="tip"><strong>Final round = SubBytes → ShiftRows → AddRoundKey</strong> (NO MixColumns!). This is a very common exam question.</div>
+    </div>
+
+    <div class="card card-accent-teal">
+      <h3>AES vs DES</h3>
+      <table>
+        <tr><th></th><th>DES</th><th>AES</th></tr>
+        <tr><td>Block size</td><td>64 bits</td><td>128 bits</td></tr>
+        <tr><td>Key size</td><td>56 bits effective</td><td>128/192/256 bits</td></tr>
+        <tr><td>Rounds</td><td>16</td><td>10/12/14</td></tr>
+        <tr><td>Structure</td><td>Feistel</td><td>Substitution-Permutation</td></tr>
+        <tr><td>Status</td><td>Broken (deprecated)</td><td>Current standard</td></tr>
+        <tr><td>Post-quantum</td><td>No</td><td>AES-256 considered safe</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec-label" style="background:var(--amber-dim);color:var(--amber)">6 · Diffie-Hellman Key Exchange</div>
+  <div class="card card-accent-purple fade-in">
+    <h3>Protocol Steps</h3>
+    <div class="step"><div class="step-num step-purple">1</div><div><p>Alice chooses public: prime p and primitive root g</p></div></div>
+    <div class="step"><div class="step-num step-purple">2</div><div><p>Alice picks secret x → sends <span style="font-family:var(--mono)">A = gˣ mod p</span> to Bob</p></div></div>
+    <div class="step"><div class="step-num step-purple">3</div><div><p>Bob picks secret y → sends <span style="font-family:var(--mono)">B = gʸ mod p</span> to Alice</p></div></div>
+    <div class="step"><div class="step-num step-purple">4</div><div><p>Alice: <span style="font-family:var(--mono)">K = Bˣ mod p = g^(xy) mod p</span></p></div></div>
+    <div class="step"><div class="step-num step-purple">5</div><div><p>Bob: <span style="font-family:var(--mono)">K = Aʸ mod p = g^(xy) mod p</span> → same K!</p></div></div>
+    <table style="margin-top:12px">
+      <tr><th>vs. Passive (eavesdropping)</th><th>vs. Active (MitM)</th></tr>
+      <tr><td><span class="badge badge-green">SECURE</span> — hardness of DLP</td><td><span class="badge badge-red">VULNERABLE</span> — add digital signatures</td></tr>
+    </table>
+  </div>
+
+  <div class="essentials fade-in">
+    <h3>⚡ Essentials — Chapter 3</h3>
+    <ul class="check">
+      <li>Kerckhoffs: only the KEY is secret, not the algorithm</li>
+      <li>Diffusion = P-boxes. Confusion = S-boxes</li>
+      <li>OTP: only perfect cipher; truly random, same length as PT, used only once</li>
+      <li>Feistel: Lᵢ = Rᵢ₋₁, Rᵢ = Lᵢ₋₁ ⊕ F(Rᵢ₋₁, Kᵢ). Decryption = same structure, reversed keys</li>
+      <li>DES: 64-bit block, 56-bit effective key, 16 Feistel rounds</li>
+      <li>DES S-box: Row = b1b6 (2 bits), Column = b2b3b4b5 (4 bits)</li>
+      <li>DES key shifts: 1 bit in rounds 1,2,9,16; 2 bits in all others</li>
+      <li>DES weak keys: 4 total. Semi-weak: 6 pairs (12 keys)</li>
+      <li>3DES: C = Eₖ₃(Dₖ₂(Eₖ₁(P))). 2-key = 112-bit security. Deprecated 2023</li>
+      <li>AES is NOT Feistel — full state processed each round</li>
+      <li>AES final round: NO MixColumns!</li>
+      <li>AES-256 is considered post-quantum secure</li>
+      <li>DH: K = g^(xy) mod p. Secure vs passive, vulnerable to MitM</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ -->
+<!--  CHAPTER 4                              -->
+<!-- ════════════════════════════════════════ -->
+<section id="ch4" class="ch4">
+  <div class="chapter-header fade-in">
+    <div class="chapter-num">04</div>
+    <div class="chapter-meta">
+      <div class="chapter-tag">Chapter 4</div>
+      <h2>Asymmetric <em>Cryptography</em></h2>
+      <p>Public-Key · RSA · Euler's Totient · Modular Exponentiation · Symmetric vs Asymmetric</p>
+    </div>
+  </div>
+
+  <div class="sec-label" style="background:var(--purple-dim);color:var(--purple)">1 · Core Concept & Trapdoor Functions</div>
+  <div class="grid2 fade-in">
+    <div class="card card-accent-purple">
+      <h3>The Problem Solved</h3>
+      <p>Alice and Bob want to communicate secretly with <strong>no prior interaction</strong> and <strong>no shared secret</strong>.</p>
+      <p>Diffie & Hellman (1978): if encryption and decryption keys are different, the encryption key can be made public.</p>
+      <div class="tip">Padlock analogy: Bob hands out open padlocks (public key). Anyone locks a box. Only Bob has the key (private key) to open it.</div>
+    </div>
+    <div class="card card-accent-purple">
+      <h3>Trapdoor One-Way Functions</h3>
+      <table>
+        <tr><th>Problem</th><th>Used in</th></tr>
+        <tr><td><strong>Integer Factorization</strong></td><td>RSA</td></tr>
+        <tr><td><strong>Discrete Log (DLP)</strong></td><td>ElGamal, DH</td></tr>
+        <tr><td><strong>Elliptic Curve DLP</strong></td><td>ECIES, ECC protocols</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="sec-label" style="background:var(--purple-dim);color:var(--purple)">2 · Euler's Totient Function φ(n)</div>
+  <div class="card card-accent-purple fade-in">
+    <h3>Definition</h3>
+    <p>φ(n) = count of positive integers ≤ n that are <strong>coprime to n</strong> (share no common divisor with n other than 1).</p>
+    <table style="margin-top:8px">
+      <tr><th>n</th><th>φ(n)</th><th>Condition</th></tr>
+      <tr><td>p</td><td>p − 1</td><td>p is prime</td></tr>
+      <tr><td>pⁿ</td><td>pⁿ⁻¹(p − 1)</td><td>p is prime</td></tr>
+      <tr><td>s · t</td><td>φ(s) · φ(t)</td><td>gcd(s, t) = 1</td></tr>
+      <tr><td><strong>p · q</strong></td><td><strong>(p−1)(q−1)</strong></td><td><strong>p, q distinct primes ← RSA!</strong></td></tr>
+    </table>
+    <div class="tip">Example: φ(8) = 4 → {1,3,5,7} are coprime with 8. RSA: φ(7×17) = 6×16 = 96.</div>
+  </div>
+
+  <div class="sec-label" style="background:var(--purple-dim);color:var(--purple)">3 · RSA Key Generation</div>
+  <div class="card card-accent-purple fade-in">
+    <div class="step"><div class="step-num step-purple">1</div><div><p>Choose two large distinct primes <strong>p</strong> and <strong>q</strong> (kept secret)</p></div></div>
+    <div class="step"><div class="step-num step-purple">2</div><div><div class="formula">n = p · q</div></div></div>
+    <div class="step"><div class="step-num step-purple">3</div><div><div class="formula">φ(n) = (p−1)(q−1)</div></div></div>
+    <div class="step"><div class="step-num step-purple">4</div><div><div class="formula">Choose e: 1 &lt; e &lt; φ(n)  and  gcd(e, φ(n)) = 1</div></div></div>
+    <div class="step"><div class="step-num step-purple">5</div><div><div class="formula">Compute d: d·e ≡ 1 mod φ(n)  →  d = e⁻¹ mod φ(n)</div></div></div>
+    <div class="step"><div class="step-num step-purple">6</div><div>
+      <p><strong>Public key: (n, e)</strong> — shared with everyone</p>
+      <p><strong>Private key: (n, d)</strong> — kept secret</p>
+    </div></div>
+    <div class="grid2" style="margin-top:12px">
+      <div class="formula">Encrypt:  y = xᵉ mod n</div>
+      <div class="formula">Decrypt:  x = yᵈ mod n</div>
+    </div>
+  </div>
+
+  <div class="sec-label" style="background:var(--purple-dim);color:var(--purple)">4 · Complete RSA Example (Exam-style)</div>
+  <div class="card card-accent-coral fade-in">
+    <h3>p=7, q=17</h3>
+    <div class="example-box">
+      <code>Step 1: n = 7 × 17 = 119</code>
+      <code>Step 2: φ(n) = (7−1)(17−1) = 6 × 16 = 96</code>
+      <code>Step 3: Choose e = 5  →  gcd(5, 96) = 1 ✓</code>
+      <code>Step 4: Find d: d·5 ≡ 1 mod 96</code>
+      <code>        d = 77  →  77 × 5 = 385 = 4×96 + 1 ✓</code>
+      <code></code>
+      <code>Public key:  (n=119, e=5)</code>
+      <code>Private key: (n=119, d=77)</code>
+    </div>
+    <h4>Encrypt "ali" (a=01, l=11, i=08) → blocks: 011, 108</h4>
+    <div class="example-box">
+      <code>E(011) = 11⁵ mod 119 = 044</code>
+      <code>E(108) = 108⁵ mod 119 = 075</code>
+      <code>Ciphertext: C = 044 ; 075</code>
+    </div>
+    <h4>Decrypt</h4>
+    <div class="example-box">
+      <code>D(044) = 44⁷⁷ mod 119 = 011 → "al"</code>
+      <code>D(075) = 75⁷⁷ mod 119 = 108 → "i"</code>
+      <code>Message: "ali" ✓</code>
+    </div>
+  </div>
+
+  <div class="sec-label" style="background:var(--purple-dim);color:var(--purple)">5 · Modular Exponentiation</div>
+  <div class="card card-accent-purple fade-in">
+    <h3>Square-and-Multiply (Fast Method — O(log e))</h3>
+    <div class="example-box">
+      <code>b=11, e=5=(101)₂, n=119, c=1</code>
+      <code></code>
+      <code>e=5 (odd):   c = (1×11) mod 119 = 11;  e→2;  b=(11²) mod 119 = 2</code>
+      <code>e=2 (even):  c stays 11;                e→1;  b=(2²) mod 119 = 4</code>
+      <code>e=1 (odd):   c = (11×4) mod 119 = 44;  e→0</code>
+      <code>Stop. Result = 44 ✓</code>
+    </div>
+    <div class="tip">Algorithm: while e > 0 → if e is odd: c = (c×b) mod n; always: e = e >> 1; b = (b×b) mod n</div>
+  </div>
+
+  <div class="sec-label" style="background:var(--purple-dim);color:var(--purple)">6 · RSA Security Rules</div>
+  <div class="card card-accent-red fade-in">
+    <table>
+      <tr><th>Rule</th><th>Why</th></tr>
+      <tr><td>n ≥ 2048 bits</td><td>Small n can be factored directly</td></tr>
+      <tr><td>No small message blocks</td><td>Vulnerable to brute-force / dictionary attacks</td></tr>
+      <tr><td>Don't share same n across key pairs</td><td>May allow factoring n or cross-decryption</td></tr>
+      <tr><td>If (d,n) compromised, stop using n</td><td>Generate new pair — old n is permanently unsafe</td></tr>
+      <tr><td>p−1 and q−1 must have large prime factor</td><td>Prevents Pollard's p−1 attack (smoothness)</td></tr>
+      <tr><td>p and q must not be too close</td><td>Prevents Fermat's factorization method</td></tr>
+    </table>
+  </div>
+
+  <div class="sec-label" style="background:var(--purple-dim);color:var(--purple)">7 · Symmetric vs. Asymmetric</div>
+  <div class="grid2 fade-in">
+    <div class="card card-accent-teal">
+      <h3 style="color:var(--teal)">Symmetric</h3>
+      <p style="color:var(--teal);font-size:12px;font-weight:600;margin-bottom:6px">ADVANTAGES</p>
+      <ul class="check">
+        <li>Up to <strong>1000× faster</strong></li>
+        <li>Easy hardware implementation</li>
+        <li>Smaller key sizes (128 bits)</li>
+      </ul>
+      <p style="color:var(--amber);font-size:12px;font-weight:600;margin:10px 0 6px">DISADVANTAGES</p>
+      <ul class="warn">
+        <li>Key distribution problem</li>
+        <li>n users → n(n−1)/2 keys</li>
+        <li>Digital signatures are difficult</li>
+      </ul>
+    </div>
+    <div class="card card-accent-purple">
+      <h3 style="color:var(--purple)">Asymmetric</h3>
+      <p style="color:var(--teal);font-size:12px;font-weight:600;margin-bottom:6px">ADVANTAGES</p>
+      <ul class="check">
+        <li>No prior auth needed for key distribution</li>
+        <li>Enables easy message <strong>signing</strong></li>
+        <li>Fewer keys (only 2n for n users)</li>
+      </ul>
+      <p style="color:var(--amber);font-size:12px;font-weight:600;margin:10px 0 6px">DISADVANTAGES</p>
+      <ul class="warn">
+        <li>Much larger key sizes (2048+ bits)</li>
+        <li>Much slower encryption speed</li>
+      </ul>
+    </div>
+  </div>
+  <div class="tip fade-in"><strong>In practice:</strong> RSA exchanges an AES key. AES handles bulk encryption. Best of both worlds — this is called a <em>hybrid cryptosystem</em>.</div>
+
+  <div class="essentials fade-in">
+    <h3>⚡ Essentials — Chapter 4</h3>
+    <ul class="check">
+      <li>Asymmetric = different keys for encryption and decryption (1978, Diffie & Hellman)</li>
+      <li>RSA security = hardness of Integer Factorization (not strictly equivalent to it)</li>
+      <li>RSA invented 1978 by Rivest, Shamir, Adleman</li>
+      <li>φ(p·q) = (p−1)(q−1) for two distinct primes — most important RSA formula</li>
+      <li>RSA key gen: n=pq → φ(n)=(p-1)(q-1) → choose e: gcd(e,φ(n))=1 → d=e⁻¹ mod φ(n)</li>
+      <li>Encrypt: y = xᵉ mod n. Decrypt: x = yᵈ mod n</li>
+      <li>Verify d: d×e mod φ(n) = 1</li>
+      <li>Message blocks must satisfy m ≤ n−1</li>
+      <li>Square-and-Multiply = efficient modular exponentiation (O(log e))</li>
+      <li>6 RSA security rules: n ≥ 2048, no small blocks, don't share n, replace n if compromised, large prime factor in p-1/q-1, p and q not too close</li>
+      <li>Symmetric = 1000× faster but key distribution problem + no digital signatures</li>
+      <li>Asymmetric = solves key distribution, enables signing, but slower + larger keys</li>
+      <li>Hybrid approach: RSA for key exchange + AES for bulk encryption</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ════════════════════════════════════════ -->
+<!--  CHAPTER 5                              -->
+<!-- ════════════════════════════════════════ -->
+<section id="ch5" class="ch5">
+  <div class="chapter-header fade-in">
+    <div class="chapter-num">05</div>
+    <div class="chapter-meta">
+      <div class="chapter-tag">Chapter 5</div>
+      <h2>Data Integrity & Digital <em>Signatures</em></h2>
+      <p>Hash Functions · Digital Signatures · MAC · SIGMA · PKI · Certificates</p>
+    </div>
+  </div>
+
+  <!-- 1 — Chapter Summary -->
+  <div class="sec-label" style="background:var(--coral-dim);color:var(--coral)">1 · Chapter Summary</div>
+  <div class="card card-accent-coral fade-in">
+    <h3>Core Question</h3>
+    <p>How do we guarantee that data has <strong>not been tampered with</strong>, and that we know <strong>who really sent it</strong>?</p>
+    <p style="margin-top:8px">The answer uses two main tools working together: <strong>hash functions</strong> (for integrity — detecting changes) and <strong>asymmetric cryptography</strong> (for authentication — proving identity). These combine into digital signatures, MACs, and the PKI certificate infrastructure.</p>
+  </div>
+
+  <!-- 2 — CIA Triad Review -->
+  <div class="sec-label" style="background:var(--coral-dim);color:var(--coral)">2 · CIA Triad & Security Goals (Review)</div>
+  <div class="card fade-in">
+    <table>
+      <tr><th>Goal</th><th>Meaning</th></tr>
+      <tr><td><strong>Confidentiality</strong></td><td>Only authorized entities can read the data</td></tr>
+      <tr><td><strong>Integrity</strong> ← <em>this chapter</em></td><td>Data has not been altered without authorization</td></tr>
+      <tr><td><strong>Availability</strong></td><td>Systems accessible when needed</td></tr>
+      <tr><td><strong>Authentication</strong></td><td>Verify WHO is communicating</td></tr>
+      <tr><td><strong>Non-Repudiation</strong></td><td>Sender cannot later deny having sent the message</td></tr>
+    </table>
+  </div>
+
+  <!-- 3 — Digital Signatures -->
+  <div class="sec-label" style="background:var(--coral-dim);color:var(--coral)">3 · Digital Signatures</div>
+  <div class="card card-accent-coral fade-in">
+    <h3>ISO Definition</h3>
+    <p>"Data appended to, or a cryptographic transformation of, a data unit that allows a recipient to prove the <strong>source and integrity</strong> of the data unit and protect against forgery."</p>
+    <p style="margin-top:10px">A digital signature replicates a handwritten signature digitally. It relies on <strong>two algorithm families working together:</strong></p>
+    <ul class="bullet" style="margin-top:8px">
+      <li><strong>Asymmetric (public-key) encryption</strong> → provides authentication and non-repudiation</li>
+      <li><strong>Hash functions</strong> → provides integrity (creates a unique fingerprint of the data)</li>
+    </ul>
+  </div>
+
+  <!-- 4 — Hash Functions -->
+  <div class="sec-label" style="background:var(--coral-dim);color:var(--coral)">4 · Hash Functions — The Foundation</div>
+  <div class="card card-accent-teal fade-in">
+    <h3 style="color:var(--teal)">Definition</h3>
+    <p>A one-way, collision-resistant function that maps any-length input to a fixed-size output called a <strong>digest</strong>, <strong>hash value</strong>, or <strong>fingerprint</strong>.</p>
+    <div class="formula">H : {0,1}* → {0,1}ᴸ</div>
+    <h4>The 6 Required Properties</h4>
+    <table style="margin-top:8px">
+      <tr><th>#</th><th>Property</th><th>Plain English</th></tr>
+      <tr><td>1</td><td><strong>Variable Input Size</strong></td><td>Works on data of any size, from 1 byte to gigabytes</td></tr>
+      <tr><td>2</td><td><strong>Fixed Output Length</strong></td><td>Always outputs the same size (SHA-256 always gives 256 bits)</td></tr>
+      <tr><td>3</td><td><strong>Efficiency</strong></td><td>Computing H(x) must be fast</td></tr>
+      <tr><td>4</td><td><strong>Preimage Resistance</strong> (One-Way)</td><td>Given h, cannot find x such that H(x) = h — irreversible</td></tr>
+      <tr><td>5</td><td><strong>Second Preimage Resistance</strong></td><td>Given x, cannot find y ≠ x where H(y) = H(x)</td></tr>
+      <tr><td>6</td><td><strong>Collision Resistance</strong></td><td>Cannot find any two distinct inputs x ≠ y where H(x) = H(y)</td></tr>
+    </table>
+    <div class="tip"><strong>Memory trick:</strong> "Variable Fixed Efficient — One Second Collision" (VFE-OSC)</div>
+    <p style="margin-top:10px"><strong>Why collisions always exist mathematically:</strong> The domain (all possible messages) is infinitely larger than the range (fixed-size outputs). By the pigeonhole principle, multiple messages must map to the same hash. The security requirement is just that finding them must be computationally <strong>infeasible</strong>.</p>
+  </div>
+
+  <!-- 5 — Merkle-Damgård -->
+  <div class="sec-label" style="background:var(--coral-dim);color:var(--coral)">5 · Simple Hash & Merkle-Damgård Construction</div>
+  <div class="card card-accent-amber fade-in">
+    <h3 style="color:var(--amber)">Simple XOR Hash</h3>
+    <div class="formula">Block₁ XOR Block₂ XOR ... XOR Blockₙ = hash code</div>
+    <p style="color:var(--text-muted);font-size:12.5px">(Not cryptographically secure — educational only)</p>
+    <h4 style="margin-top:14px">Merkle-Damgård (used by MD5, SHA-1, SHA-2)</h4>
+    <div class="step"><div class="step-num step-amber">1</div><div><p><strong>Padding</strong> — pad input to a multiple of block size</p></div></div>
+    <div class="step"><div class="step-num step-amber">2</div><div><p><strong>Block Processing</strong> — split into fixed blocks M₁, M₂, ..., Mₙ</p></div></div>
+    <div class="step"><div class="step-num step-amber">3</div><div><p><strong>Iterative compression:</strong> H₀ = IV (fixed initial value), Hᵢ = f(Hᵢ₋₁, Mᵢ) — each output feeds the next</p></div></div>
+    <div class="step"><div class="step-num step-amber">4</div><div><p><strong>Final hash</strong> = Hₙ</p></div></div>
+  </div>
+  <div class="card fade-in">
+    <h3>Real Hash Algorithms — Status Table</h3>
+    <table>
+      <tr><th>Algorithm</th><th>Output</th><th>Status</th></tr>
+      <tr><td><strong>MD5</strong></td><td>128 bits</td><td><span class="badge badge-red">❌ BROKEN</span> — collision attacks exist</td></tr>
+      <tr><td><strong>SHA-1</strong></td><td>160 bits</td><td><span class="badge badge-amber">⚠️ DEPRECATED</span> by NIST in 2011</td></tr>
+      <tr><td><strong>SHA-256</strong> (SHA-2)</td><td>256 bits</td><td><span class="badge badge-green">✅ Secure</span> — widely used</td></tr>
+      <tr><td><strong>SHA-3</strong></td><td>Variable</td><td><span class="badge badge-green">✅ Secure</span> — completely different design</td></tr>
+    </table>
+  </div>
+
+  <!-- 6 — Document Signing -->
+  <div class="sec-label" style="background:var(--coral-dim);color:var(--coral)">6 · How Document Signing Works</div>
+  <div class="grid2 fade-in">
+    <div class="card card-accent-teal">
+      <h3 style="color:var(--teal)">Signing (sender side)</h3>
+      <div class="formula">Message → Hash(Message) = digest → Encrypt digest with Private Key → Digital Signature</div>
+    </div>
+    <div class="card card-accent-purple">
+      <h3 style="color:var(--purple)">Verification (receiver side)</h3>
+      <div class="formula">Decrypt signature with sender's Public Key → Digest A</div>
+      <div class="formula">Hash the received message → Digest B</div>
+      <p style="margin-top:8px">If A = B → <span class="badge badge-green">✅ Valid</span> (authentic and unaltered)</p>
+      <p>If A ≠ B → <span class="badge badge-red">❌ Tampered or forged</span></p>
+    </div>
+  </div>
+  <div class="tip fade-in"><strong>Real example:</strong> Alice sends Bob a signed contract. Bob decrypts the signature with Alice's public key to get the original hash. He hashes the received document and compares. Match = Alice definitely signed this unaltered document.</div>
+
+  <!-- 7 — Simple Hash Integrity -->
+  <div class="sec-label" style="background:var(--coral-dim);color:var(--coral)">7 · Simple Hash-Based Data Integrity (without signatures)</div>
+  <div class="card card-accent-blue fade-in">
+    <p>User A computes H(data) and sends both data + hash to User B. User B recomputes H(data) on their end and compares. If they match, data is valid.</p>
+    <div class="tip"><strong>Limitation:</strong> This does NOT prove who sent it — anyone could have sent the data and computed the hash. For authentication you need signatures or MACs.</div>
+  </div>
+
+  <!-- 8 — MAC -->
+  <div class="sec-label" style="background:var(--coral-dim);color:var(--coral)">8 · Message Authentication Code (MAC)</div>
+  <div class="card card-accent-amber fade-in">
+    <h3 style="color:var(--amber)">Formula</h3>
+    <div class="formula">MAC = F(K, M) — K = shared secret key, M = message</div>
+    <p style="margin-top:8px">Similar to a hash, but the output depends on both the message AND a secret key shared only between sender and receiver.</p>
+    <h4>MAC vs Digital Signature</h4>
+    <table style="margin-top:8px">
+      <tr><th>Feature</th><th>MAC</th><th>Digital Signature</th></tr>
+      <tr><td>Key type</td><td>Symmetric (shared secret)</td><td>Asymmetric (private/public pair)</td></tr>
+      <tr><td>Non-repudiation</td><td><span class="badge badge-red">❌ No</span> — same key both sides</td><td><span class="badge badge-green">✅ Yes</span> — only sender has private key</td></tr>
+      <tr><td>Speed</td><td>Fast</td><td>Slower</td></tr>
+      <tr><td>Authentication</td><td><span class="badge badge-green">✅ Yes</span></td><td><span class="badge badge-green">✅ Yes</span></td></tr>
+      <tr><td>Integrity</td><td><span class="badge badge-green">✅ Yes</span></td><td><span class="badge badge-green">✅ Yes</span></td></tr>
+      <tr><td>Best for</td><td>VPNs, internal communications</td><td>Online transactions, certificates, public auth</td></tr>
+    </table>
+  </div>
+
+  <!-- 9 — DH & SIGMA -->
+  <div class="sec-label" style="background:var(--coral-dim);color:var(--coral)">9 · Diffie-Hellman & SIGMA Protocol</div>
+  <div class="card card-accent-red fade-in">
+    <h3 style="color:var(--red)">DH Problem — Man-in-the-Middle (MitM)</h3>
+    <p>Basic DH does not authenticate the parties. An attacker intercepts, establishes separate keys with Alice and Bob, and reads/modifies everything while both think they're talking to each other.</p>
+  </div>
+  <div class="card card-accent-purple fade-in">
+    <h3 style="color:var(--purple)">SIGMA (SIGn and MAc)</h3>
+    <p>Proposed by Hugo Krawczyk, CRYPTO 2003. Basis for IKE (Internet Key Exchange, used in VPNs).</p>
+    <h4>Three phases:</h4>
+    <div class="step"><div class="step-num step-purple">1</div><div><p><strong>Key Exchange</strong> — DH generates shared secret</p></div></div>
+    <div class="step"><div class="step-num step-purple">2</div><div><p><strong>Authentication</strong> — both parties sign the DH values with their private keys</p></div></div>
+    <div class="step"><div class="step-num step-purple">3</div><div><p><strong>Key Confirmation</strong> — both compute a MAC using the shared key to confirm it</p></div></div>
+    <h4 style="margin-top:12px">What SIGMA prevents:</h4>
+    <ul class="bullet">
+      <li><strong>MitM:</strong> attacker cannot forge SIG_KB(gˣ, gʸ) without the private key</li>
+      <li><strong>Replay attacks:</strong> the DH value of the correspondent is also signed</li>
+      <li><strong>SIGMA with identity protection:</strong> encrypting the last two exchanges hides the identities of participants</li>
+    </ul>
+  </div>
+
+  <!-- 10 — Digital Certificates & PKI -->
+  <div class="sec-label" style="background:var(--coral-dim);color:var(--coral)">10 · Digital Certificates & PKI</div>
+  <div class="card card-accent-coral fade-in">
+    <h3 style="color:var(--coral)">Digital Certificate</h3>
+    <p>An electronic document that verifiably links a <strong>public key</strong> to a <strong>specific entity</strong>, issued and digitally signed by a trusted third party called a <strong>Certificate Authority (CA)</strong>.</p>
+    <p style="color:var(--text-muted);font-size:12.5px;margin-top:6px">Think of it as a digital identity card.</p>
+    <h4>X.509 Certificate contains:</h4>
+    <ul class="bullet">
+      <li>Certificate version + serial number</li>
+      <li>Algorithm used by CA to sign</li>
+      <li>CA's name (issuer)</li>
+      <li>Validity period (not before / not after)</li>
+      <li>Subject's name + public key</li>
+      <li>CA's digital signature</li>
+    </ul>
+  </div>
+  <div class="grid2 fade-in">
+    <div class="card card-accent-blue">
+      <h3>Certificate types by use</h3>
+      <table>
+        <tr><th>Type</th><th>Purpose</th></tr>
+        <tr><td><strong>Personal</strong></td><td>Sign emails and documents</td></tr>
+        <tr><td><strong>Server</strong></td><td>HTTPS (browser-to-server)</td></tr>
+        <tr><td><strong>Code-Signing</strong></td><td>Prove software origin</td></tr>
+        <tr><td><strong>IPsec</strong></td><td>VPN device authentication</td></tr>
+      </table>
+    </div>
+    <div class="card card-accent-blue">
+      <h3>Certificate types by validation level</h3>
+      <table>
+        <tr><th>Type</th><th>What's Verified</th><th>Trust</th></tr>
+        <tr><td><strong>DV</strong></td><td>Control of domain only</td><td><span class="badge badge-amber">Low</span></td></tr>
+        <tr><td><strong>OV</strong></td><td>Domain + legal identity of org</td><td><span class="badge badge-amber">Medium</span></td></tr>
+        <tr><td><strong>EV</strong></td><td>Domain + legal + physical + operational</td><td><span class="badge badge-green">High</span></td></tr>
+      </table>
+    </div>
+  </div>
+
+  <!-- 11 — PKI -->
+  <div class="sec-label" style="background:var(--coral-dim);color:var(--coral)">11 · PKI — Public Key Infrastructure</div>
+  <div class="card fade-in">
+    <h3>Core Components</h3>
+    <p>PKI is the full system governing creation, distribution, and revocation of certificates.</p>
+    <table style="margin-top:8px">
+      <tr><th>Component</th><th>Role</th></tr>
+      <tr><td><strong>CA</strong> (Certification Authority)</td><td>Issues, signs, revokes certificates</td></tr>
+      <tr><td><strong>RA</strong> (Registration Authority)</td><td>Verifies applicant identity before CA issues cert</td></tr>
+      <tr><td><strong>End Entities</strong></td><td>Users, servers, IoT devices that hold certificates</td></tr>
+      <tr><td><strong>CRL</strong> (Certificate Revocation List)</td><td>List of revoked certificates published by CA</td></tr>
+      <tr><td><strong>CP/CPS</strong></td><td>Policies and operational practices of the CA</td></tr>
+      <tr><td><strong>KMI</strong></td><td>Infrastructure for key generation and storage</td></tr>
+    </table>
+  </div>
+
+  <!-- 12 — Trust Models -->
+  <div class="sec-label" style="background:var(--coral-dim);color:var(--coral)">12 · Trust Models</div>
+  <div class="card fade-in">
+    <table>
+      <tr><th>Model</th><th>How Trust Works</th><th>Used By</th></tr>
+      <tr><td><strong>Hierarchical</strong></td><td>Root CA → Intermediate CAs → End entities (chain of trust)</td><td>Most common, simple</td></tr>
+      <tr><td><strong>Mesh</strong></td><td>All CAs mutually recognize each other</td><td>Federal/consortium orgs</td></tr>
+      <tr><td><strong>Trust List (Web PKI)</strong></td><td>100+ root CAs pre-installed in OS/browser</td><td>Web browsers</td></tr>
+      <tr><td><strong>Web of Trust</strong></td><td>Users vouch for each other's keys</td><td>PGP, GPG</td></tr>
+    </table>
+    <div class="tip"><strong>Critical risk:</strong> If the Root CA's private key is compromised → the <strong>entire trust hierarchy collapses</strong>. All certificates issued under that root can no longer be trusted.</div>
+  </div>
+
+  <!-- 13 — MITM Fails -->
+  <div class="sec-label" style="background:var(--coral-dim);color:var(--coral)">13 · How MITM Fails with Certificates</div>
+  <div class="card card-accent-teal fade-in">
+    <p>Even if an attacker has a valid certificate for <strong>attacker.com</strong>, when the browser checks it against the user's intended destination (<strong>example.com</strong>), the subject fields don't match. attacker.com ≠ example.com → browser terminates the handshake → <strong>MITM fails</strong>.</p>
+  </div>
+
+  <hr class="divider">
+
+  <!-- Master Summary Table -->
+  <div class="card fade-in">
+    <h3>⭐ Master Summary Table</h3>
+    <table>
+      <tr><th>Concept</th><th>Core Formula</th><th>Provides</th><th>Does NOT provide</th></tr>
+      <tr><td><strong>Hash Function</strong></td><td style="font-family:var(--mono);font-size:12px">H(M) = digest</td><td>Integrity</td><td>Authentication</td></tr>
+      <tr><td><strong>Digital Signature</strong></td><td style="font-family:var(--mono);font-size:12px">sig = E(H(M), PrivKey)</td><td>Integrity + Auth + Non-repudiation</td><td>Speed</td></tr>
+      <tr><td><strong>MAC</strong></td><td style="font-family:var(--mono);font-size:12px">MAC = F(K, M)</td><td>Integrity + Authentication</td><td>Non-repudiation</td></tr>
+      <tr><td><strong>Certificate</strong></td><td style="font-family:var(--mono);font-size:12px">CA signs (pubKey + identity)</td><td>Public key authenticity</td><td>—</td></tr>
+      <tr><td><strong>SIGMA</strong></td><td style="font-family:var(--mono);font-size:12px">DH + Signature + MAC</td><td>PFS + mutual auth</td><td>—</td></tr>
+    </table>
+  </div>
+
+  <!-- Essentials -->
+  <div class="essentials fade-in">
+    <h3>⚡ Essentials — Chapter 5</h3>
+    <ul class="check">
+      <li>Hash functions are <strong>one-way</strong> and <strong>collision-resistant</strong> — you cannot reverse them</li>
+      <li>Digital signatures = <strong>Hash(M) encrypted with private key</strong> — verified with public key</li>
+      <li>MAC provides integrity + authentication but <strong>NO non-repudiation</strong> (same key both sides)</li>
+      <li>MD5 is <strong>broken</strong>, SHA-1 is <strong>deprecated</strong>, SHA-256 is <strong>secure</strong></li>
+      <li>Merkle-Damgård: H₀=IV, <strong>Hᵢ = f(Hᵢ₋₁, Mᵢ)</strong> — iterative chaining</li>
+      <li>Collisions always <strong>exist</strong> mathematically, but must be <strong>infeasible to find</strong></li>
+      <li>SIGMA = DH + Signatures + MAC → blocks MitM and replay attacks</li>
+      <li>X.509 cert = public key + identity + validity period + <strong>CA's digital signature</strong></li>
+      <li>DV &lt; OV &lt; EV in validation strictness</li>
+      <li>Root CA compromise = <strong>entire hierarchy collapses</strong></li>
+      <li>PKI = CA + RA + End Entities + CRL + CP/CPS + KMI</li>
+      <li>MITM fails because browser checks subject field vs intended domain — they must match</li>
+    </ul>
+  </div>
+</section>
+
+</div><!-- /wrapper -->
+
+<footer>
+  <p>Computer Security — Complete Exam Study Guide · 5 Chapters</p>
+  <p style="margin-top:6px">Made for fast understanding and exam readiness <span>✦</span></p>
+</footer>
+
+<script>
+  // Intersection observer for fade-in animations
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.07 });
+
+  document.querySelectorAll('.fade-in').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
